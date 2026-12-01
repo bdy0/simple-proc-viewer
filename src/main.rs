@@ -1,3 +1,4 @@
+use cpu::get_cpu_usage;
 use memory::get_available_memory;
 use memory::get_total_memory;
 use user::get_username;
@@ -5,6 +6,8 @@ use user::get_username;
 mod user;
 
 mod memory;
+
+mod cpu;
 
 fn main() {
     let user_name = get_username().unwrap_or(String::from("Anonymous"));
@@ -21,5 +24,13 @@ fn main() {
         );
     } else {
         println!("Could not get memory usage!");
+    }
+
+    let cpu_usage = get_cpu_usage();
+
+    if cpu_usage.is_some() {
+        println!("CPU usage: {:.2}%", cpu_usage.unwrap());
+    } else {
+        println!("Could not get cpu usage!");
     }
 }
