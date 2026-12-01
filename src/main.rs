@@ -34,7 +34,7 @@ fn main() {
             return;
         };
 
-        let user_name = user_name.split(":").nth(0).unwrap();
+        let user_name = user_name.split(":").next().unwrap();
 
         println!("Hi {user_name}!");
     }
@@ -74,9 +74,9 @@ fn main() {
     //from kB string to GB float
     let mem_total: i64 = mem_total
         .strip_prefix("MemTotal:")
-        .expect("Could not remove the prefix of mem_available.")
+        .expect("Could not remove the prefix of mem_total.")
         .strip_suffix("kB")
-        .expect("Could not remove the suffix of mem_available.")
+        .expect("Could not remove the suffix of mem_total.")
         .trim()
         .parse()
         .expect("Read value not int");
@@ -85,5 +85,5 @@ fn main() {
 
     let mem_used: f32 = mem_total - mem_available;
 
-    print!("Memory Used: {mem_used:.2} GB / {mem_total:.2} GB\n");
+    println!("Memory Used: {mem_used:.2} GB / {mem_total:.2} GB");
 }
