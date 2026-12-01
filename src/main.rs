@@ -1,43 +1,12 @@
 use std::fs;
 
+use user::get_username;
+
+mod user;
+
 fn main() {
-    {
-        //getting the users name and printing it
-        let proc_status_path = String::from("/proc/self/status");
-
-        let proc_status_content =
-            fs::read_to_string(&proc_status_path).expect("Reading a file failed.");
-
-        let Some(user_uid) = proc_status_content
-            .lines()
-            .find(|line| line.starts_with("Uid:"))
-        else {
-            return;
-        };
-
-        let user_uid: u32 = user_uid
-            .split_whitespace()
-            .nth(2) //0 - Uid:, 1 - first number
-            .expect("second uid does not exist")
-            .parse()
-            .unwrap();
-
-        let user_name_path = String::from("/etc/passwd");
-
-        let user_name_content =
-            fs::read_to_string(&user_name_path).expect("Reading a file failed.");
-
-        let Some(user_name) = user_name_content
-            .lines()
-            .find(|line| line.split(":").nth(2) == Some(&user_uid.to_string()))
-        else {
-            return;
-        };
-
-        let user_name = user_name.split(":").next().unwrap();
-
-        println!("Hi {user_name}!");
-    }
+    let user_name = get_username().unwrap_or(String::from("Anonymous"));
+    println!("Hi {user_name}!");
 
     //memory info
     let mem_info_path = String::from("/proc/meminfo");
